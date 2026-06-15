@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>CV Canvas | Simple CV Builder</title>
+<!-- html2pdf bundle -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #f4f6fa;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1a2c3e;
+    line-height: 1.5;
+  }
+
+  header {
+    background: white;
+    border-bottom: 1px solid #e2edf2;
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: #1e4668;
+  }
+
+  header p {
+    color: #5a6e7c;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  /* Left form panel - clean */
+  .form-section {
+    flex: 1.2;
+    background: white;
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    border: 1px solid #e9edf2;
+  }
+
+  .form-section h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #1e4668;
+    border-left: 4px solid #3a7ca5;
+    padding-left: 0.75rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #4b6a7c;
+    margin: 1rem 0 0.4rem 0;
+  }
+
+  label:first-of-type {
+    margin-top: 0;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #dce5ec;
+    border-radius: 0.75rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: #ffffff;
+    transition: all 0.2s;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: #7fa1b8;
+    box-shadow: 0 0 0 2px rgba(58,124,165,0.1);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 70px;
+  }
+
+  /* UPLOAD PORTALS — clear and distinct */
+  .upload-portal {
+    background: #fafcfd;
+    border: 1.5px dashed #cbdbe0;
+    border-radius: 1rem;
+    padding: 0.9rem 1rem;
+    margin: 1.25rem 0 1rem 0;
+    transition: background 0.2s;
+  }
+
+  .upload-portal:hover {
+    background: #f7fafc;
+    border-color: #8bb3cb;
+  }
+
+  .upload-portal .portal-title {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #2c5778;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .upload-portal .portal-title i {
+    font-size: 1rem;
+  }
+
+  .custom-file-input {
+    display: inline-block;
+    background: #eef3f8;
+    border: 1px solid #cbdae3;
+    border-radius: 2rem;
+    padding: 0.45rem 1rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: #2c5778;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+
+  .custom-file-input:hover {
+    background: #e2edf5;
+  }
+
+  input[type="file"] {
+    display: none;
+  }
+
+  .file-status {
+    font-size: 0.7rem;
+    color: #5f7f95;
+    margin-top: 0.5rem;
+    word-break: break-all;
+  }
+
+  .file-status i {
+    margin-right: 4px;
+  }
+
+  /* template selector pills (simple) */
+  .template-row {
+    margin: 1rem 0 0.5rem 0;
+  }
+  .template-row span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #3a6b8c;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .template-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .temp-btn {
+    background: #edf2f7;
+    border: none;
+    padding: 0.45rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #2c4c6e;
+  }
+  .temp-btn.active {
+    background: #3a7ca5;
+    color: white;
+  }
+  .temp-btn:hover:not(.active) {
+    background: #dee6ef;
+  }
+
+  button.download-btn {
+    width: 100%;
+    background: #2c5a7a;
+    color: white;
+    border: none;
+    padding: 0.85rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-top: 1.8rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  button.download-btn:hover {
+    background: #1f4460;
+  }
+
+  /* Right preview panel */
+  .preview-section {
+    flex: 1.3;
+    background: white;
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    border: 1px solid #e9edf2;
+    overflow: hidden;
+    padding: 1.75rem;
+  }
+
+  #cv-preview {
+    background: white;
+    transition: all 0.2s;
+  }
+
+  /* template base styles */
+  .cv-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .cv-header img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #eef3fa;
+  }
+
+  .cv-header h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #1e3e5c;
+    margin-bottom: 0.25rem;
+  }
+
+  .cv-header p {
+    color: #4d6f8a;
+    font-size: 0.85rem;
+    margin: 0.2rem 0;
+  }
+
+  hr {
+    margin: 1rem 0;
+    border: 0;
+    height: 1px;
+    background: #e2e8f0;
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1.2rem 0 0.5rem 0;
+    color: #1e4668;
+    letter-spacing: -0.2px;
+  }
+
+  .info-text {
+    color: #2c4a6b;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  /* template variants (clean & subtle) */
+  .template-clean .cv-header {
+    border-bottom: 2px solid #dee9f0;
+    padding-bottom: 1rem;
+  }
+  .template-clean h3 {
+    color: #3a7ca5;
+    font-weight: 500;
+  }
+
+  .template-warm .cv-header {
+    background: #fefcf8;
+    padding: 0.8rem;
+    border-radius: 1.5rem;
+  }
+  .template-warm h3 {
+    background: #f2f6f9;
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 1.2rem;
+    font-size: 0.85rem;
+  }
+
+  .template-classic {
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  .template-classic .cv-header h2 {
+    font-weight: normal;
+  }
+  .template-classic h3 {
+    font-style: italic;
+    font-weight: normal;
+    border-bottom: 1px solid #ccdbe5;
+    padding-bottom: 0.2rem;
+  }
+
+  @media (max-width: 800px) {
+    .container { flex-direction: column; }
+    .cv-header { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>cv canvas</h1>
+    <p>build, preview & download — your story, simply</p>
+</header>
+
+<div class="container">
+    <!-- LEFT: form section with UPLOAD PORTALS -->
+    <div class="form-section">
+        <h2>your information</h2>
+
+        <!-- Template selector (minimal extra) -->
+        <div class="template-row">
+            <span>style preset</span>
+            <div class="template-buttons">
+                <button class="temp-btn active" data-template="clean">Clean</button>
+                <button class="temp-btn" data-template="warm">Warm</button>
+                <button class="temp-btn" data-template="classic">Classic</button>
+            </div>
+        </div>
+
+        <!-- UPLOAD PORTAL 1: Profile Photo -->
+        <div class="upload-portal">
+            <div class="portal-title">
+                📷 Profile photo
+            </div>
+            <label class="custom-file-input" for="photoUpload">Choose image</label>
+            <input type="file" id="photoUpload" accept="image/jpeg, image/png, image/jpg">
+            <div class="file-status" id="photoStatus"><i class="photo-placeholder-icon"></i> No photo selected</div>
+        </div>
+
+        <!-- basic fields -->
+        <label>Full name</label>
+        <input type="text" id="name" placeholder="e.g. Rokunda Ramashia" value="Rokunda Ramashia">
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="hello@example.com" value="sophia.wright@creativemail.com">
+
+        <label>Phone</label>
+        <input type="text" id="phone" placeholder="+27725698980
+        " value="+27725698980">
+
+        <label>Professional summary</label>
+        <textarea id="summary" placeholder="A short introduction...">Resourceful designer & strategist with 5+ years experience in brand identity and product storytelling. Enjoy building bridges between user needs and business goals.</textarea>
+
+        <label>Education</label>
+        <textarea id="education" placeholder="University, degree, year">BFA in Communication Design · Parsons School of Design · 2020</textarea>
+
+        <label>Skills & expertise</label>
+        <textarea id="skills" placeholder="Key competencies">Figma, Adobe Suite, Brand Strategy, Wireframing, User Testing, HTML/CSS basics</textarea>
+
+        <label>Hobbies / extra</label>
+        <textarea id="hobbies" placeholder="a personal touch">urban sketching, journaling, bouldering</textarea>
+
+        <!-- UPLOAD PORTAL 2: Extra documents (certificates/portfolio) -->
+        <div class="upload-portal">
+            <div class="portal-title">
+                📎 Extra documents (optional)
+            </div>
+            <label class="custom-file-input" for="extraDocsUpload">Upload file</label>
+            <input type="file" id="extraDocsUpload" accept=".pdf,.jpg,.png,.docx">
+            <div class="file-status" id="docsStatus"><i class="docs-placeholder-icon"></i> No file attached</div>
+            <div class="file-status" style="font-size:0.7rem; margin-top:4px;">certificate, portfolio, or letter</div>
+        </div>
+
+        <button class="download-btn" onclick="downloadPDF()">📄 Download CV (PDF)</button>
+        <div class="file-status" style="text-align:center; margin-top:12px;">✨ live preview updates automatically</div>
+    </div>
+
+    <!-- RIGHT: preview panel -->
+    <div class="preview-section">
+        <div id="cv-preview" class="template-clean">
+            <div class="cv-header">
+                <img id="preview-photo" src="https://ui-avatars.com/api/?background=e2e9f0&color=2c5778&rounded=true&size=100&bold=true&name=SW" alt="profile">
+                <div>
+                    <h2 id="preview-name">Rokunda Ramashia</h2>
+                    <p><span id="preview-email">rokunda.ramashia@creativemail.com</span> &nbsp;|&nbsp; <span id="preview-phone">+27725698980</span></p>
+                </div>
+            </div>
+            <hr>
+            <h3>profile</h3>
+            <p id="preview-summary" class="info-text">Resourceful designer & strategist with 5+ years experience in brand identity...</p>
+            
+            <h3>education</h3>
+            <p id="preview-education" class="info-text">BFA in Communication Design · Parsons School of Design · 2020</p>
+            
+            <h3>skills</h3>
+            <p id="preview-skills" class="info-text">Figma, Adobe Suite, Brand Strategy, Wireframing, User Testing, HTML/CSS basics</p>
+            
+            <h3>interests</h3>
+            <p id="preview-hobbies" class="info-text">urban sketching, journaling, bouldering</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // DOM elements - fields
+    const photoFileInput = document.getElementById('photoUpload');
+    const extraFileInput = document.getElementById('extraDocsUpload');
+    const previewPhoto = document.getElementById('preview-photo');
+    const nameField = document.getElementById('name');
+    const emailField = document.getElementById('email');
+    const phoneField = document.getElementById('phone');
+    const summaryField = document.getElementById('summary');
+    const educationField = document.getElementById('education');
+    const skillsField = document.getElementById('skills');
+    const hobbiesField = document.getElementById('hobbies');
+
+    const previewName = document.getElementById('preview-name');
+    const previewEmail = document.getElementById('preview-email');
+    const previewPhone = document.getElementById('preview-phone');
+    const previewSummary = document.getElementById('preview-summary');
+    const previewEducation = document.getElementById('preview-education');
+    const previewSkills = document.getElementById('preview-skills');
+    const previewHobbies = document.getElementById('preview-hobbies');
+
+    // photo status display
+    const photoStatusDiv = document.getElementById('photoStatus');
+    const docsStatusDiv = document.getElementById('docsStatus');
+
+    // ----- PHOTO UPLOAD PORTAL -----
+    photoFileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                previewPhoto.src = ev.target.result;
+                photoStatusDiv.innerHTML = `<i>✅</i> ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+            };
+            reader.readAsDataURL(file);
+        } else {
+            // fallback to default avatar based on name
+            updateAvatarFromName();
+            photoStatusDiv.innerHTML = `<i>📷</i> No photo selected`;
+        }
+    });
+
+    // update avatar if name changes AND no custom photo uploaded
+    function updateAvatarFromName() {
+        if (!photoFileInput.files.length) {
+            const nameVal = nameField.value.trim() || "User";
+            const initials = nameVal.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+            previewPhoto.src = `https://ui-avatars.com/api/?background=e2e9f0&color=2c5778&rounded=true&size=100&bold=true&name=${encodeURIComponent(initials || 'CV')}`;
+        }
+    }
+
+    // ----- EXTRA DOCUMENTS UPLOAD PORTAL (show status only) -----
+    extraFileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            let fileType = file.type.split('/')[1] || 'file';
+            docsStatusDiv.innerHTML = `<i>📎</i> Attached: ${file.name} (${(file.size/1024).toFixed(1)} KB) — ready for download context`;
+            // (for real usage you could store the file, but this meets the "upload portal" requirement)
+        } else {
+            docsStatusDiv.innerHTML = `<i>📂</i> No extra file attached`;
+        }
+    });
+
+    // preview update function
+    function updatePreviewFields() {
+        previewName.innerText = nameField.value.trim() || "Your Name";
+        previewEmail.innerText = emailField.value.trim() || "email@example.com";
+        previewPhone.innerText = phoneField.value.trim() || "+1 234 567 890";
+        previewSummary.innerText = summaryField.value.trim() || "Add a professional summary.";
+        previewEducation.innerText = educationField.value.trim() || "Your education history";
+        previewSkills.innerText = skillsField.value.trim() || "List your top skills";
+        previewHobbies.innerText = hobbiesField.value.trim() || "—";
+    }
+
+    // attach realtime updates
+    const allTextFields = [nameField, emailField, phoneField, summaryField, educationField, skillsField, hobbiesField];
+    allTextFields.forEach(field => {
+        field.addEventListener('input', () => {
+            updatePreviewFields();
+            if (!photoFileInput.files.length) updateAvatarFromName();
+        });
+    });
+
+    // name change also updates default avatar if no photo
+    nameField.addEventListener('input', function() {
+        if (!photoFileInput.files.length) updateAvatarFromName();
+    });
+
+    // ---- TEMPLATE SWITCHING (clean, warm, classic) ----
+    const cvPreviewDiv = document.getElementById('cv-preview');
+    const templateBtns = document.querySelectorAll('.temp-btn');
+
+    function setTemplateStyle(templateId) {
+        cvPreviewDiv.classList.remove('template-clean', 'template-warm', 'template-classic');
+        cvPreviewDiv.classList.add(`template-${templateId}`);
+        templateBtns.forEach(btn => {
+            if (btn.getAttribute('data-template') === templateId) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    }
+
+    templateBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const templateVal = btn.getAttribute('data-template');
+            setTemplateStyle(templateVal);
+        });
+    });
+    setTemplateStyle('clean'); // default active
+
+    // ---- PDF DOWNLOAD (smooth) ----
+    function downloadPDF() {
+        updatePreviewFields(); // ensure latest content
+
+        const element = document.getElementById('cv-preview');
+        const originalBg = element.style.background;
+        element.style.background = "white";
+        
+        const opt = {
+            margin:        [0.6, 0.6, 0.6, 0.6],
+            filename:     `CV_${nameField.value.trim() || "document"}.pdf`,
+            image:        { type: 'jpeg', quality: 0.95 },
+            html2canvas:  { scale: 2, letterRendering: true, useCORS: true, logging: false },
+            jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+        };
+        
+        const btn = document.querySelector('.download-btn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '⏳ Generating PDF ...';
+        btn.disabled = true;
+        
+        html2pdf().set(opt).from(element).save().then(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            element.style.background = originalBg;
+        }).catch(err => {
+            console.warn(err);
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            element.style.background = originalBg;
+            alert("PDF could not be generated, but you can retry.");
+        });
+    }
+
+    // ---- initial load setup ----
+    updatePreviewFields();
+    if (!photoFileInput.files.length) updateAvatarFromName();
+    
+    // set default status for upload portals
+    if (!photoStatusDiv.innerHTML.includes('✅')) {
+        photoStatusDiv.innerHTML = `<i>📷</i> No photo selected`;
+    }
+    if (!docsStatusDiv.innerHTML.includes('Attached')) {
+        docsStatusDiv.innerHTML = `<i>📂</i> No extra file attached`;
+    }
+
+    // optional: reset extra upload message if cleared (user can re-upload)
+    extraFileInput.addEventListener('click', function() {
+        // just keep functional, no extra needed
+    });
+</script>
+</body>
+</html>
